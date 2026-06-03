@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="description" content="IT Capstone Portfolio of Victor Valentine Japhet - System Administration, Cybersecurity, and Professional Ethics">
+  <meta name="author" content="Victor Valentine Japhet">
+  <meta name="keywords" content="IT Portfolio, System Administration, Cybersecurity, PWA">
+  
+  <!-- Apple iOS specific -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lecture">
+  <link rel="apple-touch-icon" href="images/icon-192x192.png">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="512x512" href="images/icon-512x512.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/icon-192x192.png">
+  
+  <title>Lecture | Victor Valentine Japhet - IT Portfolio</title>
+  
+  <style>
+    /* ========================================
+       GLOBAL STYLES
+    ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f8f9fa;
+      color: #212529;
+      line-height: 1.6;
+    }
+    
+    /* ========================================
+       TYPOGRAPHY
+    ========================================= */
+    h1, h2, h3 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 1rem; color: #1a1a2e; border-left: 4px solid #e94560; padding-left: 1rem; }
+    h3 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #16213e; }
+    
+    /* ========================================
+       HEADER & NAVIGATION
+    ========================================= */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      position: relative;
+    }
+    
+    .logo {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .tagline {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    
+    .install-btn {
+      background: #e94560;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .install-btn:hover {
+      background: #c73e54;
+      transform: translateY(-2px);
+    }
+    
+    nav {
+      background: rgba(255,255,255,0.1);
+      padding: 0.75rem;
+      margin-top: 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      transition: background 0.2s;
+    }
+    
+    nav a:hover {
+      background: rgba(255,255,255,0.2);
+    }
+    
+    /* ========================================
+       CONTAINER & CARDS
+    ========================================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    /* ========================================
+       SKILLS & TAGS
+    ========================================= */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    
+    .skill-tag {
+      background: linear-gradient(135deg, #e94560, #c73e54);
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .skill-tag-light {
+      background: #e0e7ff;
+      color: #1a1a2e;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+    }
+    
+    /* ========================================
+       PROJECTS SECTION
+    ========================================= */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    
+    .project-card {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 1.25rem;
+      border: 1px solid #e9ecef;
+      transition: all 0.2s;
+    }
+    
+    .project-card:hover {
+      border-color: #e94560;
+    }
+    
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 0.5rem;
+    }
+    
+    .project-tech {
+      font-size: 0.8rem;
+      color: #e94560;
+      margin-bottom: 0.75rem;
+    }
+    
+    .project-lesson {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #6c757d;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #dee2e6;
+    }
+    
+    /* ========================================
+       PRINCIPLES SECTION
+    ========================================= */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    
+    .principle-card {
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 12px;
+      border-left: 4px solid #e94560;
+    }
+    
+    .principle-card strong {
+      color: #1a1a2e;
+      font-size: 1.1rem;
+    }
+    
+    /* ========================================
+       ETHICS SECTION
+    ========================================= */
+    .ethics-box {
+      background: #fff5f5;
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid #ffc9c9;
+    }
+    
+    /* ========================================
+       TEMPLE REFLECTION
+    ========================================= */
+    .reflection-card {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+    
+    .reflection-card h3 {
+      color: #e94560;
+    }
+    
+    /* ========================================
+       FOOTER
+    ========================================= */
+    footer {
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .social-links a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+    
+    .social-links a:hover {
+      background: #e94560;
+    }
+    
+    /* ========================================
+       RESPONSIVE
+    ========================================= */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.75rem; }
+      h2 { font-size: 1.4rem; }
+      .container { padding: 1rem; }
+      nav { flex-wrap: wrap; }
+      nav a { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+    }
+    
+    @media (max-width: 480px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .principles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📚</div>
+  <h1>Lecture</h1>
+  <p class="tagline">IT Capstone Portfolio | Victor Valentine Japhet</p>
+  <button id="installBtn" class="install-btn" style="display: none;">
+    📱 Install App
+  </button>
+  <nav>
+    <a href="#home">🏠 Home</a>
+    <a href="#principles">✨ Principles</a>
+    <a href="#projects">💻 Projects</a>
+    <a href="#ethics">⚖️ Ethics</a>
+    <a href="#reflection">🕯️ Reflection</a>
+  </nav>
+</header>
+
+<div class="container">
+  
+  <!-- ========================================
+       PROFESSIONAL INTRODUCTION
+  ========================================= -->
+  <div id="home" class="card">
+    <h2>👋 Professional Introduction</h2>
+    <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+      <em>"Having tech skills without integrity is like building a network with no security. It just doesn't work. My faith in Jesus Christ guides every ethical choice I make."</em>
+    </p>
+    
+    <h3 style="margin-top: 1rem;">Education</h3>
+    <p>BASc in Information Technology — System Administration, Ensign College (2026)</p>
+    
+    <h3 style="margin-top: 1rem;">Certifications</h3>
+    <div class="skills-container">
+      <span class="skill-tag-light">Technical Support Engineer</span>
+      <span class="skill-tag-light">IT Fundamentals</span>
+      <span class="skill-tag-light">System Administration</span>
+    </div>
+    
+    <h3 style="margin-top: 1rem;">Core Skills</h3>
+    <div class="skills-container">
+      <span class="skill-tag">Cisco Packet Tracer</span>
+      <span class="skill-tag">NAT/Routing</span>
+      <span class="skill-tag">pfSense</span>
+      <span class="skill-tag">Snort IDS</span>
+      <span class="skill-tag">Vulnerability Scanning</span>
+      <span class="skill-tag">Pen Testing Basics</span>
+      <span class="skill-tag">Server Management</span>
+      <span class="skill-tag">Professional Ethics</span>
+    </div>
+    
+    <h3 style="margin-top: 1rem;">Work Experience</h3>
+    <ul style="margin-left: 1.5rem;">
+      <li><strong>Sanctuary Leader</strong> — Living Faith Church (2022–Present)</li>
+      <li><strong>Computer Operator</strong> — Nigeria Police (2016)</li>
+      <li><strong>Computer Operator</strong> — UN Mission in Darfur (2014)</li>
+    </ul>
+  </div>
+  
+  <!-- ========================================
+       GUIDING PRINCIPLES
+  ========================================= -->
+  <div id="principles" class="card">
+    <h2>🌟 My 3 Guiding Principles</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <strong>1. Stay Engaged</strong>
+        <p>D&C 58:27-28 — "Men should be anxiously engaged in a good cause."<br>
+        In IT, learning never stops. I take charge of my career and keep my covenants.</p>
+      </div>
+      <div class="principle-card">
+        <strong>2. Integrity Always</strong>
+        <p>Proverbs 3:5-6 — "Trust in the Lord with all thine heart."<br>
+        IT admins handle sensitive data. That's a sacred trust. I won't abuse it.</p>
+      </div>
+      <div class="principle-card">
+        <strong>3. Serve Through Skills</strong>
+        <p>Matthew 5:16 — "Let your light so shine before men."<br>
+        I use my IT knowledge to help people. That's how my faith shows up at work.</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ========================================
+       PROJECTS SECTION
+  ========================================= -->
+  <div id="projects" class="card">
+    <h2>💻 Featured Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <div class="project-title">Network Setup with Cisco Packet Tracer</div>
+        <div class="project-tech">NAT | Routing | Wireless Configuration</div>
+        <p>Configured NAT, routing protocols, and secure wireless connections for a small office network.</p>
+        <div class="project-lesson">📖 Spiritual Lesson: Patience. Being "anxiously engaged" means doing things right, not rushing.</div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-title">pfSense Firewall + Snort IDS</div>
+        <div class="project-tech">Firewall | Intrusion Detection | Security Hardening</div>
+        <p>Built a pfSense firewall with Snort intrusion detection, implemented firewall rules, and monitored network traffic.</p>
+        <div class="project-lesson">📖 Spiritual Lesson: A temple brings peace to a community. A firewall brings peace to a network.</div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-title">Security Checkup & Vulnerability Scan</div>
+        <div class="project-tech">Vulnerability Scanning | Risk Assessment | Remediation</div>
+        <p>Ran vulnerability scans, analyzed results, and recommended security fixes for identified weaknesses.</p>
+        <div class="project-lesson">📖 Spiritual Lesson: Scans find hidden problems. Self-reflection does the same for my character.</div>
+      </div>
+      
+      <div class="project-card">
+        <div class="project-title">Tech Skills for Life Workshop</div>
+        <div class="project-tech">Service Learning | Digital Literacy | Mentorship</div>
+        <p>12-hour workshop teaching youth (12-18) digital skills including Google Docs, Canva, and cybersecurity basics.</p>
+        <div class="project-lesson">📖 Spiritual Lesson: Helping others belong in the digital world reflects Christ's love.</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ========================================
+       ETHICAL DILEMMA ANALYSIS
+  ========================================= -->
+  <div id="ethics" class="card">
+    <h2>⚖️ Ethical Dilemma Analysis</h2>
+    <div class="ethics-box">
+      <h3 style="color: #1a1a2e;">The Situation</h3>
+      <p>An IT administrator used his admin privileges to access employee payroll records and personal information out of curiosity. He had no legitimate reason — no investigation, no HR request. He just wanted to see what he could find.</p>
+      
+      <h3 style="color: #1a1a2e; margin-top: 1rem;">Action Taken</h3>
+      <p>During a routine audit, security logs flagged the unauthorized access. The company traced it back to the admin, immediately revoked his privileges, launched an internal investigation, updated security policies, and required mandatory ethics training for all IT employees.</p>
+      
+      <h3 style="color: #1a1a2e; margin-top: 1rem;">Analysis</h3>
+      <p>This violates both spiritual beliefs and professional ethics. Proverbs 3:5-6 teaches trust and honesty — this admin trusted his curiosity instead of respecting boundaries. The ACM Code of Ethics requires IT professionals to respect privacy, avoid harm, and be trustworthy. He broke all three.</p>
+      <p style="margin-top: 0.5rem;">Admin privileges are a sacred responsibility. Just because you have access doesn't mean you should use it. The temple recommend questions ask if you're honest in your dealings — that applies to server logs as much as anything else.</p>
+      
+      <h3 style="color: #1a1a2e; margin-top: 1rem;">My Commitment</h3>
+      <p>Integrity isn't one big decision. It's a thousand small choices every day. Do I look at that file? Do I cover up that mistake? Do I respect that boundary? I want to be the IT professional who does right even when no one is watching.</p>
+      <p style="margin-top: 0.5rem;"><strong>Word Count: 271 words</strong></p>
+    </div>
+  </div>
+  
+  <!-- ========================================
+       TEMPLE REFLECTION & ROPE ANALOGY
+  ========================================= -->
+  <div id="reflection" class="reflection-card">
+    <h2 style="color: white; border-left-color: #e94560;">🕯️ Temple Reflection & Rope Analogy</h2>
+    
+    <h3 style="color: #e94560; margin-top: 1rem;">Prince of Peace</h3>
+    <p>IT work is stressful. Things break. People get frustrated. But the Prince of Peace doesn't panic. Next time a server crashes or a configuration fails, I'll be the calm one in the room. Take a breath. Pray. Then fix it.</p>
+    
+    <h3 style="color: #e94560; margin-top: 1rem;">Blessings of the Temple</h3>
+    <p>Elder Stevenson dedicated a temple in Okinawa — a place that used to be a war zone. If a temple can bring peace to Okinawa, then my integrity can bring peace to a stressful workplace. I don't have to add to the chaos.</p>
+    
+    <h3 style="color: #e94560; margin-top: 1rem;">Don't Take the Temple for Granted</h3>
+    <p>This one hurt. I thought about my classes. Do I take my labs for granted? My projects? Sometimes yes. That changes now.</p>
+    
+    <h3 style="color: #e94560; margin-top: 1rem;">Elder Bednar's Rope Analogy</h3>
+    <p>Strands woven together make something stronger. My spiritual life, my IT classes, and my career goals aren't separate ropes. They're strands of the same cord. When I struggle in one area, the others hold me up. When I do well spiritually, that strength carries into my debugging sessions.</p>
+    <p style="margin-top: 0.5rem;">I used to think I had to keep faith and technology separate. But the rope needs all the strands. My Cisco labs don't weaken my faith — they strengthen it, because I'm learning discipline, patience, and problem-solving — all gifts from God.</p>
+    
+    <h3 style="color: #e94560; margin-top: 1rem;">What I Learned</h3>
+    <p>God cares about my Cisco labs AND my prayer life. He gave me both. The temple recommend questions are basically my work ethic guide. "Are you honest?" That applies to code, data, and timesheets. I don't have to separate my faith from my career. They're the same rope.</p>
+    <p style="margin-top: 0.5rem;"><strong>Word Count: 317 words</strong></p>
+  </div>
+  
+  <!-- ========================================
+       REFERENCES
+  ========================================= -->
+  <div class="card">
+    <h2>📚 References (APA 7)</h2>
+    <ul style="margin-left: 1.5rem; font-size: 0.85rem;">
+      <li>The Church of Jesus Christ of Latter-day Saints. (2024, March 10). <em>Jesus Christ: The Prince of Peace</em> [Video]. YouTube.</li>
+      <li>Church News. (2023, November 22). <em>Blessings of the Temple</em> [Video]. YouTube.</li>
+      <li>Enoch Utah Stake. (2024, March 10). <em>Don't Take the Temple for Granted</em> [Video]. YouTube.</li>
+      <li>The Holy Bible (King James Version). Doctrine and Covenants 58:27-28; Proverbs 3:5-6; Matthew 5:16; 3 Nephi 13:19-22.</li>
+      <li>Bednar, D. A. (2018, November). <em>Gather Together in One All Things in Christ.</em> Ensign or Liahona.</li>
+      <li>The Arbinger Institute. (2012). <em>The Anatomy of Peace: Resolving the Heart of Conflict</em> (2nd ed.). Berrett-Koehler Publishers.</li>
+    </ul>
+  </div>
+  
+  <!-- ========================================
+       SPIRITUAL DASHBOARD / WEEKLY PEACE AUDIT
+  ========================================= -->
+  <div class="card">
+    <h2>🕊️ Weekly Peace Audit</h2>
+    <p>Every Friday, I write down three answers:</p>
+    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+      <li>Where did I show a heart of peace this week?</li>
+      <li>Where did a heart of war appear?</li>
+      <li>What will I do differently next week?</li>
+    </ul>
+    <p style="margin-top: 0.5rem;"><em>This simple practice keeps me honest and growing as a disciple-leader.</em></p>
+  </div>
+</div>
+
+<footer>
+  <div class="social-links">
+    <a href="https://www.linkedin.com/in/victor-valentine-43a712270" target="_blank">LinkedIn</a>
+    <a href="https://github.com/vvj475" target="_blank">GitHub</a>
+    <a href="mailto:blessingeno2.vv@gmail.com">Email</a>
+  </div>
+  <p>📧 blessingeno2.vv@gmail.com</p>
+  <p>📍 Nigeria</p>
+  <p>© 2026 Lecture — Building technology with integrity</p>
+</footer>
+
+<script>
+  // ========================================
+  // SERVICE WORKER REGISTRATION
+  // ========================================
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then(registration => {
+          console.log('Service Worker registered successfully:', registration);
+        })
+        .catch(error => {
+          console.error('Service Worker registration failed:', error);
+        });
+    });
+  }
+  
+  // ========================================
+  // INSTALL PROMPT HANDLING
+  // ========================================
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+  
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'inline-flex';
+    
+    installBtn.addEventListener('click', () => {
+      installBtn.style.display = 'none';
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log('User accepted the install prompt');
+        } else {
+          console.log('User dismissed the install prompt');
+        }
+        deferredPrompt = null;
+      });
+    });
+  });
+  
+  // Handle app installed event
+  window.addEventListener('appinstalled', () => {
+    console.log('PWA was installed');
+    installBtn.style.display = 'none';
+  });
+  
+  // ========================================
+  // SMOOTH SCROLLING FOR NAVIGATION
+  // ========================================
+  document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
